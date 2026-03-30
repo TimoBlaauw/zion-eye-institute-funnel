@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zion Eye Institute | Santa Clara Vision Funnel</title>
+  <meta name="description" content="A brand-matched funnel concept for Zion Eye Institute built from live-site research, verified service claims, and public testimonials.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bitter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ebeff3;
+      --surface: #ffffff;
+      --surface-soft: #f7f9fb;
+      --ink: #203245;
+      --muted: #5f7383;
+      --line: #c7d6e0;
+      --brand: #0072bc;
+      --brand-deep: #001b42;
+      --brand-soft: #aec8d8;
+      --success: #dcecf6;
+      --shadow: 0 24px 60px rgba(0, 27, 66, 0.12);
+      --radius: 0px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Barlow", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(0, 114, 188, 0.08), transparent 30%),
+        linear-gradient(180deg, #f1f5f8 0%, #ffffff 22%, #f8fbfd 100%);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-shell {
+      overflow: clip;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+
+    .section {
+      padding: 92px 0;
+    }
+
+    .section-top {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 34px;
+      max-width: 760px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Bitter", serif;
+      letter-spacing: -0.02em;
+      color: var(--brand-deep);
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 5vw, 4.6rem);
+      line-height: 1.04;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.08;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid rgba(174, 200, 216, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 84px;
+    }
+
+    .nav-logo {
+      width: min(210px, 48vw);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-deep);
+    }
+
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 2px;
+      background: var(--brand);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .cta-row,
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .button,
+    button {
+      appearance: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      padding: 15px 18px;
+      font: 700 1rem "Bitter", serif;
+      border-radius: var(--radius);
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover,
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 27, 66, 0.14);
+    }
+
+    .button-primary {
+      background: var(--brand-deep);
+      color: #ffffff;
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--brand-deep);
+      border-color: var(--brand-deep);
+    }
+
+    .hero {
+      padding: 92px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero-copy p {
+      max-width: 720px;
+      font-size: 1.12rem;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .hero-point {
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(174, 200, 216, 0.8);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-point strong {
+      display: block;
+      margin-bottom: 7px;
+      font-family: "Bitter", serif;
+      font-size: 1.06rem;
+      color: var(--brand-deep);
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(247,250,252,0.95));
+      border: 1px solid rgba(174, 200, 216, 0.8);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto auto;
+      width: 210px;
+      height: 210px;
+      background: radial-gradient(circle, rgba(0,114,188,0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .doctor-shot {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+    }
+
+    .doctor-shot img:first-child {
+      width: 100%;
+      max-width: 300px;
+      justify-self: center;
+      border: 1px solid rgba(174, 200, 216, 0.7);
+    }
+
+    .badge {
+      width: 84px;
+      filter: drop-shadow(0 10px 16px rgba(0, 27, 66, 0.18));
+      animation: bob 5s ease-in-out infinite;
+    }
+
+    .location-card {
+      padding: 20px;
+      background: var(--surface);
+      border-left: 5px solid var(--brand);
+      display: grid;
+      gap: 8px;
+    }
+
+    .location-card strong {
+      color: var(--brand-deep);
+      font-size: 1.02rem;
+    }
+
+    .trust-strip {
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .trust-card,
+    .detail-card,
+    .quote-card,
+    .offer-card,
+    .story-card {
+      background: var(--surface);
+      border: 1px solid rgba(174, 200, 216, 0.75);
+      box-shadow: var(--shadow);
+    }
+
+    .trust-card {
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .trust-card strong {
+      font-family: "Bitter", serif;
+      font-size: 1.14rem;
+      color: var(--brand-deep);
+    }
+
+    .problem-grid,
+    .solution-grid,
+    .offer-grid,
+    .story-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .problem-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: start;
+    }
+
+    .problem-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .problem-item {
+      padding: 22px 24px;
+      background: linear-gradient(180deg, #ffffff, #f7fafc);
+      border-left: 5px solid var(--brand);
+      box-shadow: var(--shadow);
+    }
+
+    .problem-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--brand-deep);
+      font-size: 1.05rem;
+    }
+
+    .proof-panel {
+      background: linear-gradient(180deg, rgba(0, 27, 66, 0.96), rgba(0, 40, 76, 0.96));
+      color: #ffffff;
+      padding: 34px;
+      display: grid;
+      gap: 16px;
+      border-top: 8px solid var(--brand);
+      box-shadow: var(--shadow);
+    }
+
+    .proof-panel p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .proof-panel blockquote {
+      margin: 0;
+      font-family: "Bitter", serif;
+      font-size: 1.35rem;
+      line-height: 1.4;
+      color: #ffffff;
+    }
+
+    .solution-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .detail-card {
+      padding: 26px;
+      display: grid;
+      gap: 12px;
+      background: linear-gradient(180deg, #ffffff, #f7fbfd);
+    }
+
+    .detail-card ul,
+    .offer-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .quote-card {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+      background: linear-gradient(180deg, #ffffff, #f6fafc);
+    }
+
+    .quote-card p {
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .quote-meta {
+      display: grid;
+      gap: 4px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .quote-meta strong {
+      color: var(--brand-deep);
+    }
+
+    .lead-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .lead-copy,
+    .lead-form {
+      padding: 34px;
+    }
+
+    .lead-copy {
+      background: linear-gradient(180deg, rgba(0,27,66,0.97), rgba(0,50,93,0.96));
+      color: #ffffff;
+    }
+
+    .lead-copy p,
+    .lead-copy li {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .lead-form {
+      background: var(--surface);
+      display: grid;
+      gap: 14px;
+    }
+
+    .lead-form label {
+      display: grid;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--brand-deep);
+    }
+
+    .lead-form input {
+      width: 100%;
+      padding: 15px 14px;
+      border: 1px solid rgba(174, 200, 216, 0.95);
+      font: 500 1rem "Barlow", sans-serif;
+      color: var(--ink);
+      background: #f7fafc;
+    }
+
+    .lead-note {
+      min-height: 22px;
+      font-size: 0.92rem;
+      color: var(--brand);
+    }
+
+    .offer-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .offer-card {
+      padding: 28px;
+      display: grid;
+      gap: 14px;
+      background: linear-gradient(180deg, #ffffff, #f7fbfd);
+    }
+
+    .offer-tag {
+      font-size: 0.8rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+
+    .price-note {
+      padding: 10px 12px;
+      background: var(--success);
+      color: var(--brand-deep);
+      font-weight: 600;
+    }
+
+    .story-grid {
+      grid-template-columns: 0.92fr 1.08fr;
+      align-items: start;
+    }
+
+    .story-media {
+      position: sticky;
+      top: 120px;
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+      background: linear-gradient(180deg, #ffffff, #f6fafd);
+    }
+
+    .story-media img {
+      width: min(100%, 420px);
+      margin: 0 auto;
+      border: 1px solid rgba(174, 200, 216, 0.85);
+    }
+
+    .story-card {
+      padding: 34px;
+      display: grid;
+      gap: 14px;
+      background: linear-gradient(180deg, #ffffff, #f7fbfd);
+    }
+
+    .callout-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .callout {
+      padding: 16px 18px;
+      background: #f2f7fb;
+      border-left: 4px solid var(--brand);
+    }
+
+    .final-cta {
+      padding: 86px 0 96px;
+    }
+
+    .final-cta-card {
+      padding: 42px;
+      background: linear-gradient(180deg, rgba(0, 27, 66, 0.98), rgba(0, 55, 102, 0.98));
+      color: #ffffff;
+      display: grid;
+      gap: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .final-cta-card h2,
+    .final-cta-card p {
+      color: #ffffff;
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid rgba(174, 200, 216, 0.9);
+      background: rgba(255,255,255,0.82);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 560ms ease, transform 560ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .problem-grid,
+      .lead-wrap,
+      .story-grid,
+      .solution-grid,
+      .offer-grid,
+      .social-grid,
+      .trust-strip,
+      .hero-points {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .doctor-shot {
+        grid-template-columns: 1fr;
+      }
+
+      .badge {
+        justify-self: start;
+      }
+
+      .story-media {
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 16px 0;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .section,
+      .hero,
+      .final-cta {
+        padding: 72px 0;
+      }
+
+      .hero-grid,
+      .problem-grid,
+      .lead-wrap,
+      .story-grid,
+      .solution-grid,
+      .offer-grid,
+      .social-grid,
+      .trust-strip,
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+
+      .lead-copy,
+      .lead-form,
+      .story-card,
+      .final-cta-card,
+      .hero-card {
+        padding: 24px;
+      }
+
+      .button,
+      button {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="topbar">
+      <div class="container nav">
+        <a href="#top">
+          <img class="nav-logo" src="https://www.zioneye.com/wp-content/themes/glacial/images/logo.png" alt="Zion Eye Institute logo">
+        </a>
+        <div class="nav-links" aria-label="Primary">
+          <a href="#problem">Pain Points</a>
+          <a href="#solution">Why Zion</a>
+          <a href="#proof">Results</a>
+          <a href="#offers">Services</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="cta-row">
+          <a class="button button-primary" href="https://www.zioneye.com/contact/">Schedule Online</a>
+        </div>
+      </div>
+    </div>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Santa Clara Eye Care</span>
+            <h1>Blurry vision, glare, and dependence on glasses do not have to be your normal.</h1>
+            <p>Zion Eye Institute brings Southern Utah's largest and most comprehensive eye surgery center to Santa Clara with fellowship-trained specialists, in-house LASIK technology, custom cataract care, and the kind of clear, confident treatment patients want when their vision starts getting in the way of life.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://www.zioneye.com/contact/">Request Appointment</a>
+              <a class="button button-secondary" href="tel:4356562020">Call Santa Clara</a>
+            </div>
+            <div class="hero-points">
+              <div class="hero-point">
+                <strong>Only in-house LASIK laser</strong>
+                <p>Zion says it is the only office in the area with its own in-house laser for LASIK and PRK.</p>
+              </div>
+              <div class="hero-point">
+                <strong>Serious surgical depth</strong>
+                <p>The site positions Zion as Southern Utah's largest and most comprehensive eye surgery center.</p>
+              </div>
+              <div class="hero-point">
+                <strong>Flexible next step</strong>
+                <p>Publicly promoted self-tests, online scheduling, and financing options lower the barrier to getting started.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card reveal">
+            <div class="doctor-shot">
+              <img src="https://www.zioneye.com/wp-content/uploads/Dr.-Jayson-Edwards-M.D.jpg" alt="Dr. Jayson Edwards, M.D.">
+              <img class="badge" src="https://www.zioneye.com/wp-content/themes/glacial/images/bosu.png" alt="Best of Southern Utah 2025 badge">
+            </div>
+            <div class="location-card">
+              <strong>Zion Eye Institute - Eye Care Santa Clara, Utah</strong>
+              <span>1100 Canyon View Dr. Unit G, Santa Clara, UT 84765</span>
+              <span>Phone: (435) 656-2020</span>
+              <span>Toll Free: (877) 841-2020</span>
+              <span>Tuesday, Wednesday, & Friday: 8am - 5pm</span>
+            </div>
+            <p>Featured physician: Jayson Edwards, M.D., corneal disease and surgery specialist, LASIK surgeon, cataract surgeon, and the only fellowship-trained cornea specialist in Southern Utah according to Zion's public site and news content.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="container trust-strip reveal">
+        <div class="trust-card">
+          <strong>Voted Best Ophthalmologist in Southern Utah</strong>
+          <p>Zion's homepage prominently leans on the Best of Southern Utah badge to signal regional trust and familiarity.</p>
+        </div>
+        <div class="trust-card">
+          <strong>#1 Eye Care Provider for Medicare Patients in Utah</strong>
+          <p>The site uses this claim to reinforce volume, access, and credibility with a broad local patient base.</p>
+        </div>
+        <div class="trust-card">
+          <strong>More cataract surgeries than any office in Southern Utah</strong>
+          <p>The cataract page positions Zion as the local volume leader for complex and advanced cataract care.</p>
+        </div>
+      </section>
+
+      <section class="section" id="problem">
+        <div class="container">
+          <div class="section-top reveal">
+            <span class="eyebrow">What Patients Feel</span>
+            <h2>People do not start looking for eye surgery because they are curious. They start because life is getting harder.</h2>
+            <p>Zion's own pages keep returning to the same frustrations: cloudy or dim vision, glare and halos around lights, hazy mornings, difficulty reading, poor vision in low light, eye irritation, and the slow realization that glasses or contacts are no longer enough.</p>
+          </div>
+
+          <div class="problem-grid">
+            <div class="problem-list reveal">
+              <div class="problem-item">
+                <strong>Cataracts steal clarity a little at a time.</strong>
+                <p>The clinic's cataract copy speaks directly to blurred vision, excessive glare, halos around lights, and dimming vision that eventually makes surgery necessary.</p>
+              </div>
+              <div class="problem-item">
+                <strong>Corneal disease makes ordinary days feel exhausting.</strong>
+                <p>Zion's cornea content calls out blurry vision, irritation, sensitivity to light, poor vision in low light, and difficulty reading.</p>
+              </div>
+              <div class="problem-item">
+                <strong>Patients want one serious place, not a patchwork of referrals.</strong>
+                <p>The brand consistently emphasizes being comprehensive, specialist-led, and able to handle everything from general eyecare to advanced surgery under one roof.</p>
+              </div>
+            </div>
+
+            <div class="proof-panel reveal">
+              <span class="eyebrow" style="color:#ffffff;">Voice Match</span>
+              <blockquote>"Dedicated to helping you achieve and keep your best vision possible."</blockquote>
+              <p>That promise is calm, clinical, and direct. The funnel follows the same tone: not hypey, not flashy, just high-competence reassurance for patients who need to trust who is operating on their eyes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="solution">
+        <div class="container">
+          <div class="section-top reveal">
+            <span class="eyebrow">Why Zion</span>
+            <h2>The differentiator is not just an eye exam. It is specialist depth plus local access.</h2>
+            <p>Zion's positioning revolves around custom treatment, advanced technology, fellowship-trained surgeons, and the confidence that comes from being able to treat even complex cases without sending patients elsewhere.</p>
+          </div>
+
+          <div class="solution-grid">
+            <article class="detail-card reveal">
+              <h3>Custom LASIK and vision correction</h3>
+              <p>The LASIK page says Zion can provide all forms of vision correction surgery with multiple highly skilled, experienced, fellowship-trained surgeons.</p>
+              <ul>
+                <li>In-house LASIK and PRK laser</li>
+                <li>Advanced techniques customized per patient</li>
+                <li>Actual LASIK self-test already used on the live site</li>
+              </ul>
+            </article>
+
+            <article class="detail-card reveal">
+              <h3>Custom dropless cataract surgery</h3>
+              <p>Zion highlights laser-assisted cataract surgery, premium lenses, toric correction for astigmatism, and high surgical volume across Southern Utah.</p>
+              <ul>
+                <li>Custom cataract approach</li>
+                <li>Laser-assisted options</li>
+                <li>Multifocal and toric lens options</li>
+              </ul>
+            </article>
+
+            <article class="detail-card reveal">
+              <h3>Cornea expertise that changes the choice set</h3>
+              <p>Dr. Edwards is presented as the region's fellowship-trained cornea specialist with expertise in transplants, LASIK, ocular surface procedures, and complex front-of-eye surgery.</p>
+              <ul>
+                <li>Tulane cornea fellowship</li>
+                <li>Published research and textbook chapters</li>
+                <li>Fluent in Spanish</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="proof">
+        <div class="container">
+          <div class="section-top reveal">
+            <span class="eyebrow">Social Proof</span>
+            <h2>Verified patient language says the quiet part out loud: people want confidence, speed, and results.</h2>
+            <p>These quotes are sourced from Zion's public testimonial presence and local review listings. Patient photos were not publicly available, so the design leans on names, sources, and specific outcomes.</p>
+          </div>
+
+          <div class="social-grid">
+            <article class="quote-card reveal">
+              <p>"I had custom lasik a week ago. The staff is amazing especially Dr. Edwards. Lasik was quick and I couldn't be happier."</p>
+              <div class="quote-meta">
+                <strong>Jennie Knowles</strong>
+                <span>Google review snippet surfaced from Zion's public testimonial presence</span>
+              </div>
+            </article>
+
+            <article class="quote-card reveal">
+              <p>"Got LASIK done and walked out with 20/20 vision. Great doctors and very professional staff."</p>
+              <div class="quote-meta">
+                <strong>Gunnar Gabrielson</strong>
+                <span>Google review snippet surfaced from Zion's public testimonial presence</span>
+              </div>
+            </article>
+
+            <article class="quote-card reveal">
+              <p>"I had Lasik done and had a phenomenal experience with Zion Eye Institute. The doctors and staff were wonderful, and I felt very well taken care of."</p>
+              <div class="quote-meta">
+                <strong>Julianne Beecher</strong>
+                <span>Google review snippet surfaced from Zion's public testimonial presence</span>
+              </div>
+            </article>
+
+            <article class="quote-card reveal">
+              <p>"I've been a patient since 2007 and have always felt that I received excellent care. The staff and doctors are very friendly and caring."</p>
+              <div class="quote-meta">
+                <strong>Roger Bloom</strong>
+                <span>Public local review snippet</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container lead-wrap quote-card reveal">
+          <div class="lead-copy">
+            <span class="eyebrow" style="color:#ffffff;">Lead Magnet</span>
+            <h2 style="color:#ffffff;">Not ready to schedule? Start with the 60-second vision self-test.</h2>
+            <p>Zion already uses self-tests on the live site, so the highest-converting low-friction next step is not another vague newsletter. It is a fast clarity check that helps a patient understand whether LASIK or cataract treatment should be their next conversation.</p>
+            <div class="callout-list" style="margin-top:18px;">
+              <div class="callout" style="background:rgba(255,255,255,0.08); color:#ffffff; border-left-color:#ffffff;">Helps hesitant patients raise their hand without committing to surgery yet.</div>
+              <div class="callout" style="background:rgba(255,255,255,0.08); color:#ffffff; border-left-color:#ffffff;">Matches Zion's existing content behavior instead of introducing a random offer.</div>
+              <div class="callout" style="background:rgba(255,255,255,0.08); color:#ffffff; border-left-color:#ffffff;">Easy bridge to a consult, financing conversation, or doctor recommendation.</div>
+            </div>
+          </div>
+
+          <form class="lead-form" onsubmit="return submitLead(event, 'zion-lead-note');">
+            <label>
+              First name
+              <input type="text" name="first_name" placeholder="Jane" required>
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="jane@email.com" required>
+            </label>
+            <label>
+              What are you most interested in?
+              <input type="text" name="interest" placeholder="LASIK, cataracts, dry eye, general eyecare">
+            </label>
+            <button class="button button-primary" type="submit">Get The Vision Self-Test</button>
+            <div class="lead-note" id="zion-lead-note"></div>
+            <a class="button button-secondary" href="https://www.zioneye.com/lasik/">See Zion's LASIK Page</a>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="offers">
+        <div class="container">
+          <div class="section-top reveal">
+            <span class="eyebrow">Offer Stack</span>
+            <h2>The offer should move patients into the right consult, not force every visitor into the same lane.</h2>
+            <p>Public pricing is not clearly displayed on the live site, so the conversion path here is framed around evaluation, fit, and financing rather than hard-ticket pricing claims.</p>
+          </div>
+
+          <div class="offer-grid">
+            <article class="offer-card reveal">
+              <span class="offer-tag">Primary</span>
+              <h3>LASIK Consultation</h3>
+              <p>For adults tired of contacts, fogged-up glasses, or dealing with correction all day. Zion positions this around custom treatment and surgeon specialization.</p>
+              <div class="price-note">Pricing not publicly posted. Consultation plus financing path recommended.</div>
+              <ul>
+                <li>Multiple fellowship-trained surgeons</li>
+                <li>In-house LASIK and PRK laser</li>
+                <li>Actual live-site self-test available</li>
+              </ul>
+            </article>
+
+            <article class="offer-card reveal">
+              <span class="offer-tag">Core Surgical Offer</span>
+              <h3>Custom Cataract Surgery</h3>
+              <p>Designed for patients dealing with blur, glare, halos, and dimming vision who want safer, clearer next steps from a high-volume local surgical team.</p>
+              <div class="price-note">Pricing not publicly posted. Request appointment or financing conversation.</div>
+              <ul>
+                <li>Laser-assisted options</li>
+                <li>Premium lens pathways</li>
+                <li>Custom dropless positioning from site content</li>
+              </ul>
+            </article>
+
+            <article class="offer-card reveal">
+              <span class="offer-tag">Secondary</span>
+              <h3>Comprehensive Eye Care</h3>
+              <p>For ongoing exams, dry eye, glaucoma, cornea issues, pediatric care, and broader diagnostic work from the same brand ecosystem.</p>
+              <div class="price-note">Book by phone or request appointment online.</div>
+              <ul>
+                <li>General eyecare through surgery</li>
+                <li>Multiple locations across the region</li>
+                <li>Fits patients who are not yet surgery-ready</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-top reveal">
+            <span class="eyebrow">Authority</span>
+            <h2>Patients trust specialists when the story is specific.</h2>
+            <p>The strongest authority angle for this funnel is not generic clinic language. It is the combination of regional leadership, surgical volume, and named specialist expertise.</p>
+          </div>
+
+          <div class="story-grid">
+            <aside class="story-media story-card reveal">
+              <img src="https://www.zioneye.com/wp-content/uploads/Dr.-Jayson-Edwards-M.D.jpg" alt="Dr. Jayson Edwards, M.D. portrait">
+              <div class="location-card">
+                <strong>Jayson Edwards, M.D.</strong>
+                <span>Corneal disease and surgery specialist</span>
+                <span>LASIK and cataract surgeon</span>
+                <span>American Academy of Ophthalmology member</span>
+              </div>
+            </aside>
+
+            <article class="story-card reveal">
+              <h3>Why this story converts</h3>
+              <p>Dr. Edwards' profile gives the brand a concrete mechanism: this is not just another general clinic promising better vision. It is a center with fellowship-level cornea expertise, published research, and a broad surgical bench strong enough to position itself as Southern Utah's specialist-led eye surgery destination.</p>
+              <div class="callout-list">
+                <div class="callout">Graduated with honors from Brigham Young University, earned his medical degree from the University of Maryland, completed ophthalmology residency at the University of Florida, and finished a cornea fellowship at Tulane University.</div>
+                <div class="callout">Publicly described by Zion as the only fellowship-trained cornea specialist in Southern Utah.</div>
+                <div class="callout">Publishes research and textbook chapters on corneal disease and refractive surgery.</div>
+                <div class="callout">Specializes in corneal transplants, ocular surface procedures, LASIK, cataract surgery, and complex front-of-eye cases.</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div class="container">
+          <div class="final-cta-card reveal">
+            <span class="eyebrow" style="color:#ffffff;">Final CTA</span>
+            <h2>When your vision starts changing, waiting rarely makes the decision easier.</h2>
+            <p>Use the self-test, request an appointment, or call the Santa Clara office directly. The brand promise here is simple: clear next steps, expert doctors, and a real path back to your best vision.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://www.zioneye.com/contact/">Request Appointment</a>
+              <a class="button button-secondary" style="color:#ffffff; border-color:#ffffff;" href="tel:4356562020">Call (435) 656-2020</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <span>Zion Eye Institute funnel concept built from public site research for Santa Clara, Utah.</span>
+        <span>Sources used: main site, service pages, doctor profile, public testimonial snippets.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+    function submitLead(event, noteId) {
+      event.preventDefault();
+      const note = document.getElementById(noteId);
+      note.textContent = "Demo capture only. Connect this form to Zion's CRM or self-test flow before launch.";
+      event.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
